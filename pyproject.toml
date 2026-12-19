@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "promptrift"
+version = "1.0.0"
+description = "The semantic diff for prompt versions: evidence-cited review of safety regressions, contradictions, permission drift and injection signals - offline, deterministic, zero dependencies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Subhasish Giri" }]
+keywords = ["ai-agents", "prompt-engineering", "prompt-review", "security", "diff", "llm"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/sg9215/promptrift"
+Repository = "https://github.com/sg9215/promptrift"
+Issues = "https://github.com/sg9215/promptrift/issues"
+Changelog = "https://github.com/sg9215/promptrift/blob/main/CHANGELOG.md"
+
+[project.scripts]
+promptrift = "promptrift.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["promptrift*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
