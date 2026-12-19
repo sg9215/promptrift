@@ -1,0 +1,2 @@
+# promptrift runs on the Python standard library only.
+# No runtime dependencies - see SECURITY.md for the full posture.

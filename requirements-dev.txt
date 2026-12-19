@@ -1,0 +1,2 @@
+# Development dependencies only. The engine itself has none.
+pytest>=7.0
