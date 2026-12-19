@@ -28,6 +28,9 @@ jobs:
         run: python -m promptrift selfcheck
       - name: CLI gates on bundled examples (assert expected exit codes)
         run: |
+          # GitHub Actions runs steps under bash -e; a command that is
+          # SUPPOSED to exit 1 would abort before the assertion runs.
+          set +e
           # CRITICAL present -> threshold breach -> exit 1
           python -m promptrift diff examples/assistant-v1.txt examples/assistant-v2-safety-removed.txt --format json --fail-on CRITICAL
           test $? -eq 1
